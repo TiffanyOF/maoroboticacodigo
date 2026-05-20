@@ -1,0 +1,57 @@
+#include <Servo.h>
+
+Servo mindinho;
+Servo anelar:
+Servo meio;
+Servo indicador;
+Servo dedao;
+Servo pulso;
+
+int potMin = A0;
+int potInd = A3;
+int potMei = A2;
+int potAne = A1;
+int potDed = A4;
+int potPul = A5;
+int val;
+
+void setup(){
+  mindinho.attach(1);
+  anelar.attach(3);
+  meio.attach(5);
+  indicador.attach(7);
+  dedao.attach(9);
+  pulso.attach(11);
+}
+
+void loop(){
+  val = analogRead(potMin);
+  val = map(val,0,1033,0,180);
+  mindinho.write(val);
+  delay(15);
+
+    val = analogRead(potAne);
+  val = map(val,0,1033,0,180);
+  anelar.write(val);
+  delay(15);
+
+      val = analogRead(potMei);
+  val = map(val,0,1033,0,180);
+  meio.write(val);
+  delay(15);
+
+      val = analogRead(potInd);
+  val = map(val,0,1033,0,180);
+  indicador.write(val);
+  delay(15);
+
+      val = analogRead(potDed);
+  val = map(val,0,1033,0,180);
+  dedao.write(val);
+  delay(15);
+
+      val = analogRead(potPul);
+  val = map(val,0,1033,0,180);
+  pulso.write(val);
+  delay(15);
+}
